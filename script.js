@@ -60,3 +60,21 @@ EscolhaBrincadeira.addEventListener("change", function () {
         NaoSei.textContent = ("Ou se");
     }
 });
+
+const tela = document.getElementById("pqpq");
+
+function MudarTema() {
+    tela.classList.toggle("classeDark")
+}
+
+function SalvarTema() {
+    let ValorTela = tela.classList.value
+    localStorage.setItem("temaUsuario", ValorTela);
+}
+
+window.onload = function () {
+    let TemaArmazenado = localStorage.getItem("temaUsuario")
+    if (TemaArmazenado) {
+        tela.classList.toggle(TemaArmazenado)
+    }
+}
